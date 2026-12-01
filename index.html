@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Медіа-запити @media у CSS</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1b1f2a;--mu:#5b6275;--ac:#4f46e5;--acs:#e8e7fd;--ok:#15803d;--oks:#dcfce7;--er:#b91c1c;--ers:#fee2e2;--bd:#d9dce6;--code:#0f172a;--codetx:#e2e8f0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141c;--card:#1c1f2b;--tx:#e8eaf2;--mu:#a1a8bd;--ac:#8b85ff;--acs:#2b2a55;--ok:#4ade80;--oks:#143222;--er:#f87171;--ers:#3b1a1a;--bd:#323750;--code:#0a0c12;--codetx:#e2e8f0}}
+:root[data-theme="dark"]{--bg:#12141c;--card:#1c1f2b;--tx:#e8eaf2;--mu:#a1a8bd;--ac:#8b85ff;--acs:#2b2a55;--ok:#4ade80;--oks:#143222;--er:#f87171;--ers:#3b1a1a;--bd:#323750;--code:#0a0c12;--codetx:#e2e8f0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:.2em 0}h2{font-size:1.25rem;margin:1.2em 0 .4em}h3{font-size:1.05rem;margin:1em 0 .3em}
+.sub{color:var(--mu);margin:0 0 12px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:6px 0;z-index:5}
+nav button{flex:1;min-width:90px;padding:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;font:inherit;cursor:pointer}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:12px 0}
+pre{background:var(--code);color:var(--codetx);padding:12px;border-radius:10px;overflow-x:auto;font:13px/1.5 ui-monospace,Consolas,monospace;margin:8px 0}
+code{font-family:ui-monospace,Consolas,monospace;background:var(--acs);padding:1px 5px;border-radius:5px;font-size:.92em}
+pre code{background:none;padding:0}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:480px}th,td{border:1px solid var(--bd);padding:8px;text-align:left;vertical-align:top}th{background:var(--acs)}
+button.b{background:var(--ac);color:#fff;border:0;padding:9px 16px;border-radius:9px;font:inherit;cursor:pointer}
+button.g{background:var(--card);color:var(--tx);border:1px solid var(--bd);padding:9px 16px;border-radius:9px;font:inherit;cursor:pointer}
+select,input[type=text]{font:inherit;padding:6px 8px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);max-width:100%}
+label.o{display:block;padding:8px 10px;border:1px solid var(--bd);border-radius:9px;margin:6px 0;cursor:pointer}
+input[type=range]{width:100%}
+.fb{margin-top:8px;padding:8px 10px;border-radius:8px;display:none}.fb.ok{display:block;background:var(--oks);color:var(--ok)}.fb.no{display:block;background:var(--ers);color:var(--er)}
+.pt{float:right;color:var(--mu);font-size:.85rem}
+.demo{display:flex;flex-direction:column;gap:8px;margin:8px auto;border:2px dashed var(--ac);padding:8px;border-radius:10px;transition:width .1s}
+.demo.row{flex-direction:row}.demo div{flex:1;background:var(--acs);padding:10px;border-radius:8px;text-align:center}
+.badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:.82rem;margin:2px;background:var(--bd);color:var(--mu)}.badge.on{background:var(--ok);color:#fff}
+.score{font-size:2rem;font-weight:700;color:var(--ac)}
+.bar{height:12px;background:var(--bd);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+@media (max-width:600px){.wrap{padding:10px}nav button{min-width:45%}h1{font-size:1.25rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>📱 Використання медіа-запитів (@media) у CSS</h1>
+<p class="sub">11 клас · Веб-технології · тренажер — 4 бали, тест — 8 балів</p>
+<nav>
+<button class="on" data-t="th">📖 Теорія</button><button data-t="tr">🛠 Тренажер</button><button data-t="ts">📝 Тест</button><button data-t="sc">🏆 Оцінка</button>
+</nav>
+
+<section id="th" class="on">
+<div class="card"><h2>1. Що таке медіа-запити</h2>
+<p><b>Медіа-запити (Media Queries)</b> — правила CSS3, які застосовують блок стилів лише тоді, коли виконується задана умова (характеристики пристрою або вікна браузера).</p>
+<p>У CSS2 існували лише <b>медіатипи</b> (окремі стилі для екрана й друку). У CSS3 браузер перевіряє <b>реальні параметри</b>: ширину, висоту, орієнтацію, роздільну здатність.</p></div>
+
+<div class="card"><h2>2. Способи підключення</h2>
+<p><b>У CSS-файлі</b> (найпоширеніше) — директива <code>@media</code>, зазвичай у кінці таблиці стилів, щоб перевизначити базові правила.</p>
+<p><b>У HTML</b> — атрибут <code>media</code> тега <code>&lt;link&gt;</code>:</p>
+<pre><code>&lt;link rel="stylesheet" media="print" href="print.css"&gt;</code></pre></div>
+
+<div class="card"><h2>3. Синтаксис</h2>
+<pre><code>@media [not | only] тип_носія and (медіа-функція: значення) {
+    /* правила, якщо умова істинна */
+}</code></pre>
+<h3>Типи носіїв (mediatype)</h3>
+<p>Якщо не вказано — за замовчуванням <code>all</code>.</p>
+<div class="tw"><table><tr><th>Тип</th><th>Призначення</th></tr>
+<tr><td><code>all</code></td><td>усі пристрої</td></tr>
+<tr><td><code>screen</code></td><td>комп’ютери, ноутбуки, планшети, смартфони</td></tr>
+<tr><td><code>print</code></td><td>принтери та попередній перегляд друку (можна сховати меню й фон)</td></tr>
+<tr><td><code>speech</code></td><td>скрінрідери для людей із порушеннями зору</td></tr></table></div></div>
+
+<div class="card"><h2>4. Логічні оператори</h2>
+<p><code>and</code> — логічне І, усі умови мають бути істинними:</p>
+<pre><code>@media screen and (min-width: 600px) and (max-width: 900px) { ... }</code></pre>
+<p><code>,</code> (кома) — логічне АБО, достатньо однієї умови:</p>
+<pre><code>@media (max-width: 600px), (min-width: 1100px) { ... }</code></pre>
+<p><code>not</code> — заперечує весь запит, тип носія вказувати <b>обов’язково</b>:</p>
+<pre><code>@media not print { ... }</code></pre>
+<p><code>only</code> — для сумісності зі старими браузерами, які ігнорують незрозумілий блок:</p>
+<pre><code>@media only screen and (max-width: 600px) { ... }</code></pre></div>
+
+<div class="card"><h2>5. Медіа-функції</h2>
+<p><code>width</code> (<code>min-width</code>, <code>max-width</code>) — ширина viewport: <code>max-width: 600px</code> діє при 600px і менше; <code>min-width: 768px</code> — при 768px і більше.</p>
+<p><code>height</code> — висота viewport. <code>orientation</code> — <code>portrait</code> (висота більша за ширину) або <code>landscape</code> (ширина більша за висоту). <code>aspect-ratio</code> — співвідношення сторін, наприклад <code>16/9</code>.</p></div>
+
+<div class="card"><h2>6. Брейкпоінти та стратегії</h2>
+<p><b>Брейкпоінт</b> — межа ширини, при перетині якої макет змінює структуру. Типові: <b>600px</b> (смартфони), <b>768px</b> (планшети), <b>992px</b> (ноутбуки), <b>1200px</b> (великі монітори).</p>
+<div class="tw"><table><tr><th>Критерій</th><th>Desktop First</th><th>Mobile First</th></tr>
+<tr><td>Суть</td><td>Спочатку стилі для великих моніторів, потім спрощення для менших екранів</td><td>Спочатку стилі для смартфонів (1 колонка), потім ускладнення для планшетів і ПК</td></tr>
+<tr><td>Умова</td><td><code>max-width</code></td><td><code>min-width</code></td></tr>
+<tr><td>Порядок</td><td>від більшого до меншого (1200 → 992 → 600)</td><td>від меншого до більшого (600 → 768 → 1200)</td></tr></table></div>
+<pre><code>.container { display: flex; flex-direction: column; gap: 15px; }
+@media screen and (min-width: 768px) {
+    .container { flex-direction: row; }
+}</code></pre></div>
+
+<div class="card"><h2>🔬 Спробуйте: Mobile First наживо</h2>
+<p>Змінюйте ширину «екрана» та дивіться, які умови спрацьовують.</p>
+<input type="range" id="sl" min="320" max="1300" value="500">
+<p><b id="sw">500px</b></p>
+<div class="demo" id="dm"><div>Блок 1</div><div>Блок 2</div><div>Блок 3</div></div>
+<div id="bg"></div></div>
+
+<div class="card"><h2>7. Типові прийоми</h2>
+<p>• Перебудова навігації: горизонтальне меню → вертикальне на екранах &lt; 600px.<br>
+• Зміна кількості колонок: 4 на ПК → 2 на планшеті → 1 на смартфоні.<br>
+• Приховування другорядних елементів: <code>display: none;</code> на мобільних.<br>
+• Адаптивна типографіка: <code>font-size: 48px;</code> на десктопі → <code>28px;</code> на телефоні.</p></div>
+</section>
+
+<section id="tr">
+<p class="sub">4 завдання по 1 балу. Якщо відповідь хибна — з’явиться підказка, можна спробувати ще.</p>
+<div id="trl"></div>
+</section>
+
+<section id="ts">
+<p class="sub">10 завдань різних типів, разом 8 балів. Результат — після натискання «Завершити тест».</p>
+<div id="tsl"></div>
+<button class="b" id="fin">Завершити тест</button>
+</section>
+
+<section id="sc">
+<div class="card"><h2>Підсумок</h2>
+<p>Тренажер: <b id="s1">0</b> / 4</p><p>Тест: <b id="s2">—</b> / 8</p>
+<div class="score" id="s3">0 / 12</div>
+<div class="bar"><i id="pb" style="width:0"></i></div>
+<p id="msg" class="sub"></p>
+<button class="g" id="rs">Почати спочатку</button></div>
+</section>
+</div>
+
+<script>
+var $=function(s){return document.querySelector(s)};
+var tabs=document.querySelectorAll("nav button");
+function go(t){tabs.forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});document.querySelectorAll("section").forEach(function(s){s.classList.toggle("on",s.id===t)});if(t==="sc")upd();window.scrollTo(0,0)}
+tabs.forEach(function(b){b.onclick=function(){go(b.dataset.t)}});
+
+/* демо */
+var conds=[["(max-width: 600px)",function(w){return w<=600}],["(min-width: 768px)",function(w){return w>=768}],["(min-width: 992px)",function(w){return w>=992}],["(min-width: 1200px)",function(w){return w>=1200}]];
+function demo(){var w=+$("#sl").value;$("#sw").textContent=w+"px";var d=$("#dm");d.style.width=Math.min(100,w/13)+"%";d.classList.toggle("row",w>=768);$("#bg").innerHTML=conds.map(function(c){return '<span class="badge '+(c[1](w)?"on":"")+'">'+c[0]+'</span>'}).join("")}
+$("#sl").oninput=demo;demo();
+
+function sel(id,arr){return '<select id="'+id+'"><option value="">…</option>'+arr.map(function(a){return "<option>"+a+"</option>"}).join("")+"</select>"}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+
+/* тренажер */
+var trDone=[0,0,0,0];
+var T=[
+{h:"Завдання 1. Заповніть синтаксис",b:function(){return "<p>Правило має діяти лише на екранах шириною до 600px включно:</p><pre><code>@media </code></pre><p>@media "+sel("a1",["print","screen","speech"])+" and ("+sel("a2",["min-width","max-width","orientation"])+": 600px) { ... }</p>"},
+ ok:function(){return $("#a1").value==="screen"&&$("#a2").value==="max-width"},hint:"Екрани — це screen. «До 600px» — це ширина не більша за 600px."},
+{h:"Завдання 2. Повзунок і брейкпоінт",b:function(){return '<p>Базово блоки стоять у стовпчик, а <code>@media (min-width: 768px)</code> ставить їх у рядок. Налаштуйте ширину так, щоб блоки стали <b>в рядок</b>, але <b>не</b> спрацьовував брейкпоінт 992px.</p><input type="range" id="a3" min="320" max="1300" value="400"><p><b id="a3v">400px</b></p><div class="demo" id="a3d"><div>1</div><div>2</div><div>3</div></div>'},
+ init:function(){$("#a3").oninput=function(){var w=+this.value;$("#a3v").textContent=w+"px";$("#a3d").classList.toggle("row",w>=768)}},
+ ok:function(){var w=+$("#a3").value;return w>=768&&w<992},hint:"Потрібна ширина від 768px, але менша за 992px."},
+{h:"Завдання 3. Порядок у Desktop First",b:function(){var o=["1200px","992px","600px"];return "<p>Розташуйте брейкпоінти у правильному порядку запису в CSS для підходу <b>Desktop First</b> (<code>max-width</code>):</p><p>1) "+sel("a4",o)+" 2) "+sel("a5",o)+" 3) "+sel("a6",o)+"</p>"},
+ ok:function(){return $("#a4").value==="1200px"&&$("#a5").value==="992px"&&$("#a6").value==="600px"},hint:"Для max-width пишемо від більшого значення до меншого."},
+{h:"Завдання 4. Оберіть правильний запис",b:function(){var v=["@media (max-width: 600px) and (min-width: 1100px) { ... }","@media (max-width: 600px), (min-width: 1100px) { ... }","@media not (max-width: 600px) or (min-width: 1100px) { ... }"];return "<p>Стилі мають діяти, коли ширина <b>менша за 600px АБО більша за 1100px</b>:</p>"+v.map(function(x,i){return '<label class="o"><input type="radio" name="a7" value="'+i+'"> <code>'+esc(x)+"</code></label>"}).join("")},
+ ok:function(){var r=document.querySelector('input[name="a7"]:checked');return r&&r.value==="1"},hint:"Логічне АБО в медіа-запитах записується комою. Умова «і» тут ніколи не буде істинною."}];
+var tl=$("#trl");
+T.forEach(function(t,i){var c=document.createElement("div");c.className="card";c.innerHTML='<span class="pt">1 бал</span><h3>'+t.h+"</h3>"+t.b()+'<p><button class="b" data-i="'+i+'">Перевірити</button></p><div class="fb" id="f'+i+'"></div>';tl.appendChild(c);if(t.init)t.init()});
+tl.onclick=function(e){var i=e.target.dataset.i;if(i===undefined)return;i=+i;var f=$("#f"+i);if(T[i].ok()){trDone[i]=1;f.className="fb ok";f.textContent="✅ Правильно! +1 бал"}else{trDone[i]=0;f.className="fb no";f.textContent="❌ Підказка: "+T[i].hint}upd()};
+
+/* тест */
+var Q=[
+{t:"single",p:.5,q:"Яка директива використовується для медіа-запитів у CSS?",o:["@query","@media","@screen","@device"],a:1},
+{t:"tf",p:.5,q:"У CSS2 існували лише медіатипи (наприклад, для екрана й друку), а перевірка параметрів пристрою з’явилась у CSS3.",a:true},
+{t:"single",p:.5,q:"Який тип носія призначений для скрінрідерів?",o:["screen","print","speech","all"],a:2},
+{t:"single",p:.5,q:"Який запис означає логічне АБО між умовами?",o:["Ключове слово or","Знак +","Кома","Ключове слово and"],a:2},
+{t:"single",p:.5,q:"Яка умова характерна для підходу Mobile First?",o:["max-width","min-width","орієнтація landscape","тип print"],a:1},
+{t:"tf",p:.5,q:"Оператор not можна використовувати без вказання типу носія.",a:false},
+{t:"multi",p:1,q:"Оберіть усі медіа-функції:",o:["width","orientation","aspect-ratio","margin"],a:[0,1,2]},
+{t:"multi",p:1,q:"Оберіть типові практичні прийоми з @media:",o:["Перебудова навігації на вузьких екранах","Зміна кількості колонок","Приховування другорядних елементів","Автоматична зміна пароля користувача"],a:[0,1,2]},
+{t:"match",p:1.5,q:"Зіставте умову та її значення:",pairs:[["(max-width: 600px)","Ширина вікна 600px і менше"],["(min-width: 768px)","Ширина вікна 768px і більше"],["(orientation: landscape)","Ширина більша за висоту"]]},
+{t:"input",p:1.5,q:"Допишіть пропущене слово, щоб правило діяло на екранах від 768px і ширше: @media screen and (___-width: 768px)",a:["min"]}];
+var ql=$("#tsl"),testScore=null;
+Q.forEach(function(x,i){var c=document.createElement("div");c.className="card";var h='<span class="pt">'+String(x.p).replace(".",",")+' бала</span><h3>'+(i+1)+". "+esc(x.q)+"</h3>";
+if(x.t==="single"||x.t==="multi")h+=x.o.map(function(o,j){return '<label class="o"><input type="'+(x.t==="single"?"radio":"checkbox")+'" name="q'+i+'" value="'+j+'"> '+esc(o)+"</label>"}).join("")+(x.t==="multi"?'<div class="sub">Можливо кілька правильних відповідей.</div>':"");
+if(x.t==="tf")h+=['Правда','Неправда'].map(function(o,j){return '<label class="o"><input type="radio" name="q'+i+'" value="'+(j?"0":"1")+'"> '+o+"</label>"}).join("");
+if(x.t==="match"){var opts=x.pairs.map(function(p){return p[1]}).sort();h+=x.pairs.map(function(p,j){return "<p><code>"+esc(p[0])+"</code> → "+sel("m"+i+"_"+j,opts)+"</p>"}).join("")}
+if(x.t==="input")h+='<input type="text" id="in'+i+'" placeholder="відповідь">';
+c.innerHTML=h+'<div class="fb" id="tf'+i+'"></div>';ql.appendChild(c)});
+function grade(x,i){var r=0;
+if(x.t==="single"||x.t==="tf"){var e=document.querySelector('input[name="q'+i+'"]:checked');var v=e?e.value:null;r=(x.t==="single"?v==x.a:v===(x.a?"1":"0"))?x.p:0}
+if(x.t==="multi"){var s=[];document.querySelectorAll('input[name="q'+i+'"]:checked').forEach(function(e){s.push(+e.value)});r=(s.length===x.a.length&&x.a.every(function(k){return s.indexOf(k)>-1}))?x.p:0}
+if(x.t==="match"){var n=0;x.pairs.forEach(function(p,j){if($("#m"+i+"_"+j).value===p[1])n++});r=x.p*n/x.pairs.length}
+if(x.t==="input"){var v2=$("#in"+i).value.trim().toLowerCase();r=x.a.indexOf(v2)>-1?x.p:0}
+return r}
+$("#fin").onclick=function(){var tot=0;Q.forEach(function(x,i){var r=grade(x,i);tot+=r;var f=$("#tf"+i);f.className="fb "+(r===x.p?"ok":"no");f.textContent=(r===x.p?"✅ ":r>0?"🟡 ":"❌ ")+"Отримано "+String(r).replace(".",",")+" з "+String(x.p).replace(".",",")});testScore=tot;upd();go("sc")};
+
+function upd(){var s1=trDone.reduce(function(a,b){return a+b},0);$("#s1").textContent=s1;$("#s2").textContent=testScore===null?"—":String(testScore).replace(".",",");var t=s1+(testScore||0);$("#s3").textContent=String(t).replace(".",",")+" / 12";$("#pb").style.width=(t/12*100)+"%";
+$("#msg").textContent=testScore===null?"Пройдіть тест, щоб побачити повну оцінку.":t>=10.5?"Відмінно! Ви впевнено володієте медіа-запитами.":t>=8?"Добре! Повторіть оператори та брейкпоінти.":t>=5?"Непогано, але варто ще раз переглянути теорію.":"Поверніться до теорії й спробуйте знову."}
+$("#rs").onclick=function(){location.reload()};
+upd();
+</script>
+</body>
+</html>
